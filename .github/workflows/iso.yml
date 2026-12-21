@@ -1,0 +1,30 @@
+
+name: Generate ASTRA ISO
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Install BlueBuild CLI
+        run: bash <(curl -fsSL https://raw.githubusercontent.com/blue-build/cli/main/install.sh)
+
+      - name: Generate ASTRA ISO
+        run: |
+          sudo bluebuild generate-iso \
+            --iso-name ASTRA.iso \
+            image ghcr.io/dariuschirila-ui/astra-os:latest
+
+      - name: Upload ISO
+        uses: actions/upload-artifact@v4
+        with:
+          name: ASTRA-ISO
+          path: ASTRA.iso
+          if-no-files-found: error
+          retention-days: 7
