@@ -7,14 +7,14 @@ on:
       - debian-experiment
 
 permissions:
-  contents: read
-  packages: write
   actions: write
+  contents: write
+  packages: write
+  pages: write
   id-token: write
+  issues: write
 
 jobs:
   build:
     uses: DaemonCores/DaemonCores-CI/.github/workflows/full-pipeline.yml@main
     secrets: inherit
-    with:
-      enable_base: false
