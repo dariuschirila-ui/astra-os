@@ -1,1 +1,20 @@
+boot_timeout: 180
 
+tests:
+  - name: ASTRA bootc works
+    run: bootc status
+    diag: |
+      bootc status 2>&1
+      journalctl -b --no-pager | tail -40
+
+  - name: XFCE is installed
+    run: command -v startxfce4
+    diag: |
+      dpkg -l xfce4
+      command -v startxfce4
+
+  - name: Firefox is installed
+    run: command -v firefox-esr
+    diag: |
+      dpkg -l firefox-esr
+      command -v firefox-esr
