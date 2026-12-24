@@ -1,0 +1,22 @@
+# ASTRA OS — Debian 13 Trixie XFCE live system
+task-xfce-desktop
+xfce4-goodies
+lightdm
+firefox-esr
+network-manager
+network-manager-gnome
+sudo
+curl
+wget
+git
+micro
+flatpak
+pipewire
+pipewire-pulse
+wireplumber
+pavucontrol
+fonts-dejavu
+fonts-noto
+firmware-linux
+firmware-misc-nonfree
+firmware-nvidia-gsp
