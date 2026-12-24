@@ -1,20 +1,38 @@
-name: ASTRA Debian Build
+name: ASTRA Debian 13 ISO
 
 on:
   workflow_dispatch:
   push:
     branches:
       - debian-experiment
+    paths:
+      - "iso/**"
+      - ".github/workflows/debian-build.yml"
 
 permissions:
-  actions: write
-  contents: write
-  packages: write
-  pages: write
-  id-token: write
-  issues: write
+  contents: read
 
 jobs:
-  build:
-    uses: DaemonCores/DaemonCores-CI/.github/workflows/full-pipeline.yml@main
-    secrets: inherit
+  build-iso:
+    name: Build ASTRA Debian 13 XFCE ISO
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout ASTRA
+        uses: actions/checkout@v4
+
+      - name: Build bootable Debian 13 live ISO
+        id: build
+        uses: awesome-debian/live-build-iso-action@main
+        with:
+          distribution: trixie
+          architecture: amd64
+          package-list: iso/packages.list.chroot
+          output-name: ASTRA-Debian-13
+
+      - name: Upload ISO artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ASTRA-Debian-13-ISO
+          path: ${{ steps.build.outputs.iso-path }}
+          if-no-files-found: error
+          retention-days: 7
